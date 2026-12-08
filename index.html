@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHRUTIVERSE ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Quicksand:wght@400;500;600;700&family=DM+Mono&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: #fff9f7;
+  color: #67465a;
+  font-family: 'Quicksand', sans-serif;
+}
+
+button { cursor: pointer; font: inherit; }
+
+:root {
+  --pink: #f7d9e6;
+  --darkpink: #b85d85;
+  --purple: #eee6f7;
+  --text: #67465a;
+}
+
+/* PASSWORD SCREEN */
+
+#lockscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: radial-gradient(circle at top left, white, #f9dce9, #e9def5);
+  transition: opacity .7s, visibility .7s;
+}
+
+#lockscreen.closed {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.lockbox {
+  background: #ffffffdf;
+  border: 1px solid white;
+  border-radius: 30px;
+  padding: 40px 25px;
+  width: min(430px, 100%);
+  text-align: center;
+  box-shadow: 0 20px 70px #9c52752b;
+}
+
+.lockbox h1 {
+  font: italic 700 46px 'Playfair Display';
+  color: var(--darkpink);
+  margin: 15px 0;
+}
+
+.lockbox p {
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+.lock-icon { font-size: 40px; }
+
+.micro {
+  font: 10px 'DM Mono';
+  letter-spacing: 2px;
+  color: #ad718d;
+}
+
+.password-row {
+  display: flex;
+  gap: 8px;
+}
+
+.password-row input {
+  min-width: 0;
+  flex: 1;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid #e6b7cb;
+  text-align: center;
+  font-size: 18px;
+  letter-spacing: 5px;
+}
+
+.btn {
+  border: none;
+  background: var(--darkpink);
+  color: white;
+  padding: 13px 20px;
+  border-radius: 30px;
+  font-weight: 700;
+}
+
+#error {
+  height: 25px;
+  color: #c34b70;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+/* NAVIGATION */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #fffaf0ed;
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #f0d9e3;
+  padding: 18px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  font: italic 700 25px 'Playfair Display';
+  color: var(--darkpink);
+}
+
+nav {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* GENERAL */
+
+main {
+  max-width: 1050px;
+  margin: auto;
+  padding: 0 22px;
+}
+
+.section {
+  padding: 65px 0;
+  scroll-margin-top: 90px;
+}
+
+.heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.heading h2 {
+  font: italic 700 clamp(34px, 6vw, 52px) 'Playfair Display';
+  color: var(--darkpink);
+  margin: 12px 0;
+}
+
+.heading p {
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 75vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  position: relative;
+  padding: 70px 0;
+}
+
+.hero h1 {
+  font: italic 700 clamp(55px, 12vw, 115px) 'Playfair Display';
+  color: var(--darkpink);
+  margin: 22px 0;
+  text-shadow: 3px 4px #f7d9e6;
+}
+
+.hero p {
+  max-width: 600px;
+  line-height: 1.9;
+  margin: 20px auto;
+}
+
+.float {
+  position: absolute;
+  font-size: 28px;
+  animation: float 4s infinite ease-in-out;
+}
+
+.f1 { top: 20%; left: 8%; }
+.f2 { top: 25%; right: 8%; }
+.f3 { bottom: 15%; left: 15%; }
+.f4 { bottom: 15%; right: 15%; }
+
+@keyframes float {
+  50% { transform: translateY(-15px) rotate(12deg); }
+}
+
+/* CARDS */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.card {
+  padding: 24px;
+  background: white;
+  border: 1px solid #efd5e0;
+  border-radius: 23px;
+  box-shadow: 0 10px 30px #a64f7910;
+}
+
+.card h3 {
+  font: italic 600 22px 'Playfair Display';
+  color: #a65379;
+  margin: 12px 0;
+}
+
+.card p {
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.emoji { font-size: 30px; }
+
+.pink { background: #fce6ef; }
+.purple { background: #eee7f8; }
+.yellow { background: #fff3dd; }
+.wide { grid-column: span 2; }
+
+/* QUOTE */
+
+.quote {
+  text-align: center;
+  padding: 40px 20px;
+  border-radius: 25px;
+  background: #f9e3ec;
+  font: italic 600 25px/1.5 'Playfair Display';
+}
+
+/* BUCKET LIST */
+
+.bucket {
+  display: grid;
+  gap: 12px;
+}
+
+.bucket div {
+  padding: 16px;
+  background: white;
+  border: 1px dashed #dfaec4;
+  border-radius: 15px;
+  font-size: 14px;
+}
+
+/* LETTER */
+
+.letter {
+  background: white;
+  border: 1px solid #efd5e0;
+  border-radius: 25px;
+  padding: clamp(25px, 5vw, 45px);
+  font-size: 15px;
+  line-height: 2;
+}
+
+.letter strong { color: #b65380; }
+
+.signature {
+  font: italic 700 28px 'Playfair Display';
+  color: var(--darkpink);
+}
+
+/* SURPRISE */
+
+.surprise {
+  background: linear-gradient(135deg, #f9dce8, #eee5f8);
+  border-radius: 25px;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.surprise h2 {
+  font: italic 700 38px 'Playfair Display';
+  color: var(--darkpink);
+  margin: 15px;
+}
+
+.note {
+  display: none;
+  background: #ffffffd9;
+  border-radius: 20px;
+  padding: 25px;
+  margin: 22px auto 0;
+  max-width: 600px;
+  line-height: 1.9;
+}
+
+.note.show { display: block; }
+
+/* FIREWORKS */
+
+#fireworks {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.burst {
+  position: absolute;
+  font-size: 27px;
+  animation: explode 1.7s ease-out forwards;
+}
+
+@keyframes explode {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(.2);
+  }
+  20% { opacity: 1; }
+  100% {
+    opacity: 0;
+    transform: translateY(-180px) rotate(40deg) scale(1.8);
+  }
+}
+
+footer {
+  text-align: center;
+  padding: 50px 15px;
+  color: #a66b88;
+  font: italic 18px 'Playfair Display';
+}
+
+@media(max-width:700px) {
+  header { flex-direction: column; align-items: flex-start; }
+  .grid { grid-template-columns: 1fr; }
+  .wide { grid-column: span 1; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD -->
+
+<div id="lockscreen">
+  <div class="lockbox">
+    <div class="micro">A LITTLE UNIVERSE MADE WITH LOVE</div>
+
+    <div class="lock-icon">🔐</div>
+
+    <h1>Hey, Shrutiiii!</h1>
+
+    <p>
+      Some things are too special to be left on the internet
+      without a tiny secret. Enter the password, babuuu. 💗
+    </p>
+
+    <div class="password-row">
+      <input id="password" type="password"
+      inputmode="numeric" placeholder="••••" maxlength="8">
+
+      <button class="btn" id="unlock">Open ♡</button>
+    </div>
+
+    <div id="error"></div>
+    <div class="micro">HINT: IT'S A LITTLE DATE ✨</div>
+  </div>
+</div>
+
+<div id="fireworks"></div>
+
+<!-- HEADER -->
+
+<header>
+  <div class="logo">the shrutiverse ♡</div>
+
+  <nav>
+    <a href="#you">YOU</a>
+    <a href="#archives">ARCHIVES</a>
+    <a href="#fandoms">FANDOMS</a>
+    <a href="#plans">BUCKET LIST</a>
+    <a href="#letter">A LETTER</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- WELCOME -->
+
+<section class="hero" id="you">
+
+  <span class="float f1">✿</span>
+  <span class="float f2">♡</span>
+  <span class="float f3">✧</span>
+  <span class="float f4">🌷</span>
+
+  <div>
+    <div class="micro">ISSUE NO. 001 · THE SHRUTI EDITION</div>
+
+    <h1>SHRUTIVERSE</h1>
+
+    <p>
+      AREYYYY SHRUTIIII! Welcome to your very own corner
+      of the internet. A tiny universe for the cutest yapper,
+      future doctor, VK paglu and certified main character I know. 🎀
+    </p>
+
+    <a href="#archives" class="btn"
+    style="display:inline-block;text-decoration:none">
+      Enter your universe ↓
+    </a>
+
+    <p class="micro">MADE WITH TOO MUCH LOVE & A LITTLE DRAMA</p>
+  </div>
+</section>
+
+<!-- ARCHIVES -->
+
+<section class="section" id="archives">
+
+  <div class="heading">
+    <div class="micro">THE SHRUTI FILES</div>
+    <h2>Things that are so YOU</h2>
+    <p>Little details, big personality. I pay attention, okayyy? 😭</p>
+  </div>
+
+  <div class="grid">
+
+    <div class="card pink">
+      <div class="emoji">🗣️</div>
+      <h3>Professional yapper</h3>
+      <p>
+        Your random talks, your stories, your never-ending yaps.
+        Never stop telling me things. I genuinely love listening
+        to you, babuuu.
+      </p>
+    </div>
+
+    <div class="card purple">
+      <div class="emoji">😊</div>
+      <h3>The dimple lore</h3>
+      <p>
+        Those faded little dimples near your lips?
+        Excuse me, they are adorable.
+        The tiniest details make you, YOU.
+      </p>
+    </div>
+
+    <div class="card yellow">
+      <div class="emoji">🩺</div>
+      <h3>Dr. Shruti loading...</h3>
+      <p>
+        Future doctor in progress.
+        I hope you get every single thing you've been working for.
+        Top marks, big dreams, white coat energy.
+      </p>
+    </div>
+
+    <div class="card wide">
+      <div class="emoji">💄🌷</div>
+      <h3>The pretty-girl starter pack</h3>
+      <p>
+        Lip gloss, earrings, lilies and tulips.
+        A little shine, a little flower energy,
+        and a whole lot of pretty.
+        You deserve all the flowers, always.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🍫</div>
+      <h3>Snack emergency kit</h3>
+      <p>
+        KitKat + green lemon Lay's.
+        No further explanation needed.
+        This is the official Shruti survival combo.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- FANDOMS -->
+
+<section class="section" id="fandoms">
+
+  <div class="heading">
+    <div class="micro">YOUR PERSONALITY, IN FIVE TABS</div>
+    <h2>Interests & obsessions</h2>
+    <p>Some very important matters of national importance.</p>
+  </div>
+
+  <div class="grid">
+
+    <div class="card pink">
+      <div class="emoji">🏏</div>
+      <h3>VK PAGLUS CLUB</h3>
+      <p>
+        Virat Kohli supremacy.
+        Two people, one shared obsession,
+        unlimited match-day emotions.
+        VK conversations are always welcome here. ❤️
+      </p>
+    </div>
+
+    <div class="card purple">
+      <div class="emoji">🎬</div>
+      <h3>Marvel multiverse</h3>
+      <p>
+        Because obviously we need superheroes,
+        plot twists and a little bit of cinematic chaos in life.
+      </p>
+    </div>
+
+    <div class="card yellow">
+      <div class="emoji">🎶</div>
+      <h3>Old soul playlist</h3>
+      <p>
+        Ghazals, Bollywood magic and those 80s–90s songs
+        that make everything feel like a movie scene.
+        Main-character walk approved.
+      </p>
+    </div>
+
+    <div class="card wide">
+      <div class="emoji">📼</div>
+      <h3>The Bollywood archive</h3>
+      <p>
+        One day we are having a proper movie date:
+        dramatic songs, iconic dialogues, snacks,
+        and then discussing the entire film like professional critics.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">👀</div>
+      <h3>Vedang alert</h3>
+      <p>
+        Not the Vedang Raina crush eraaaa 😭
+        We'll simply respect the taste.
+        Carry on, babuuu.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- QUOTE -->
+
+<section class="section">
+  <div class="quote">
+    “Some people just make ordinary days feel a little more special.”
+
+    <br><br>
+
+    <span class="micro">
+      — YOUR FAVOURITE SENIOR, OBVIOUSLY ♡
+    </span>
+  </div>
+</section>
+
+<!-- BUCKET LIST -->
+
+<section class="section" id="plans">
+
+  <div class="heading">
+    <div class="micro">PLANS WE HAVE NOT DONE YET</div>
+    <h2>Our little bucket list</h2>
+    <p>Officially putting these on record. No excuses now. 🤝</p>
+  </div>
+
+  <div class="bucket">
+    <div>☐ Our first proper day out (school meeting doesn't counttt).</div>
+    <div>☐ KitKat + green lemon Lay's date.</div>
+    <div>☐ A Bollywood movie date with full commentary.</div>
+    <div>☐ Exchange playlists and judge each other's music taste.</div>
+    <div>☐ One extremely long gossip session. Hydration mandatory.</div>
+    <div>☐ Celebrate the day you become Dr. Shruti. I'M CLAIMING IT.</div>
+  </div>
+
+</section>
+
+<!-- LETTER -->
+
+<section class="section" id="letter">
+
+  <div class="heading">
+    <div class="micro">PLEASE READ THIS PART</div>
+    <h2>A letter from your senior 💌</h2>
+  </div>
+
+  <div class="letter">
+
+    AREYYYY SHRUTIIII,
+
+    <br><br>
+
+    When I first met you, I genuinely had no idea that I'd end up
+    having a <strong>favourite junior</strong>.
+    And now look at us. 😭
+
+    I love your yaps, your random talks about Virat Kohli
+    (WE BOTH ARE VK PAGLUS), your little updates and the way
+    you can make a conversation fun without even trying.
+
+    <br><br>
+
+    I hope you never become smaller to fit into anyone else's
+    expectations. Keep being curious, keep dreaming ridiculously big,
+    keep working hard, and please never lose that lovely little spark
+    of yours.
+
+    I want to see you win at everything you set your heart on.
+    And when you do, I will be the senior screaming the loudest.
+
+    <br><br>
+
+    We still have our first proper day out pending,
+    so this is not a goodbye or some emotional final scene.
+
+    It's just a reminder that I'm really, really glad I met you.
+    You are loved, babuuu.
+    More than my dramatic yapping can explain.
+
+    <br><br>
+
+    <strong>
+      Now go become the doctor you've always wanted to be.
+      And don't forget your favourite senior when you're famous. 🙄
+    </strong>
+
+    <br><br>
+
+    <span class="signature">I LOVEEE YOUUU SMMMM ♡</span>
+
+    <br>
+
+    <span class="micro">
+      — YOUR FAVOURITE SENIOR (NO DEBATE)
+    </span>
+
+  </div>
+</section>
+
+<!-- SURPRISE -->
+
+<section class="section">
+
+  <div class="surprise">
+
+    <div class="micro">ONE LAST THING...</div>
+
+    <h2>A tiny surprise for you</h2>
+
+    <p>
+      Because every universe needs a secret little envelope.
+    </p>
+
+    <br>
+
+    <button class="btn" id="surprise">
+      Open your envelope 💌
+    </button>
+
+    <div class="note" id="note">
+      Shrutiiii, I hope life gives you the softest days,
+      the loudest laughs, the prettiest flowers and every
+      opportunity you dream about.
+
+      And whenever life gets difficult, remember:
+      you have someone cheering for you from your corner.
+      Always. 🌷✨
+
+      <br><br>
+
+      Now eat your KitKat and stop being so cute. BYEEEE. 💗
+    </div>
+
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+  made with love, glitter & approximately 9000 yaps ♡
+  <br><br>
+  <span class="micro">THE SHRUTIVERSE · EST. FOREVER</span>
+</footer>
+
+<script>
+
+// PASSWORD SYSTEM
+
+const lockscreen = document.getElementById('lockscreen');
+const password = document.getElementById('password');
+const error = document.getElementById('error');
+
+function unlock() {
+
+  if (password.value === '0509') {
+
+    lockscreen.classList.add('closed');
+
+    fireworks();
+
+    setTimeout(() => {
+      lockscreen.remove();
+    }, 750);
+
+  } else {
+
+    error.textContent = 'Nopeee, try again babuuu 💗';
+
+    password.value = '';
+    password.focus();
+
+  }
+
+}
+
+document.getElementById('unlock')
+.addEventListener('click', unlock);
+
+password.addEventListener('keydown', function(event) {
+
+  if (event.key === 'Enter') {
+    unlock();
+  }
+
+});
+
+// FIREWORKS
+
+function fireworks() {
+
+  const area = document.getElementById('fireworks');
+
+  const symbols = ['✨','💗','🌷','🎀','✿','♡','⭐'];
+
+  for (let i = 0; i < 45; i++) {
+
+    const item = document.createElement('span');
+
+    item.className = 'burst';
+
+    item.textContent =
+      symbols[Math.floor(Math.random() * symbols.length)];
+
+    item.style.left = Math.random() * 100 + '%';
+
+    item.style.top = (25 + Math.random() * 65) + '%';
+
+    item.style.animationDelay = Math.random() * .7 + 's';
+
+    area.appendChild(item);
+
+    setTimeout(() => item.remove(), 2500);
+
+  }
+
+}
+
+// SURPRISE ENVELOPE
+
+document.getElementById('surprise')
+.addEventListener('click', function() {
+
+  document.getElementById('note').classList.toggle('show');
+
+  fireworks();
+
+});
+
+</script>
+
+</body>
+</html>
